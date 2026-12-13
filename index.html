@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<title>DotSign</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10101b;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{padding:25px 20px;background:#191927;border-bottom:1px solid #303044}
+.logo{font-size:27px;font-weight:900;color:#b99aff}
+.logo span{color:#fff}
+.sub{color:#999;font-size:12px;margin-top:6px}
+main{max-width:650px;margin:auto;padding:20px}
+.card{background:#1b1b2b;border:1px solid #303047;border-radius:18px;padding:20px;margin-bottom:16px}
+h3{margin:0 0 15px;font-size:17px}
+p{color:#aaa;font-size:13px;line-height:1.8}
+button,.upload{display:block;width:100%;border:0;border-radius:12px;padding:15px;background:#a982ff;color:#151020;font-size:15px;font-weight:bold;text-align:center;margin-top:12px;cursor:pointer}
+.upload{background:#29263b;color:#d4c1ff;border:1px dashed #9574d5}
+input[type=file]{display:none}
+.status{color:#b99aff;font-size:13px;margin-top:12px;word-break:break-word}
+.item{background:#25253a;padding:13px;border-radius:12px;margin-top:10px;font-size:13px}
+nav{display:flex;gap:8px;margin-bottom:18px}
+nav button{background:#25253a;color:white;margin:0}
+footer{text-align:center;color:#777;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Dot<span>Sign</span> ✦</div>
+ <div class="sub">iOS IPA Manager · Your App Signing Dashboard</div>
+</header>
+
+<main>
+ <nav>
+  <button onclick="show('home')">الرئيسية</button>
+  <button onclick="show('apps')">تطبيقاتي</button>
+  <button onclick="show('about')">حول</button>
+ </nav>
+
+ <section id="home">
+  <div class="card">
+   <h3>مرحباً بك في DotSign</h3>
+   <p>منصة إدارة ملفات IPA وتجهيز ملفات التوقيع الخاصة بتطبيقات iOS.</p>
+   <label class="upload" for="ipa">＋ اختر ملف IPA</label>
+   <input id="ipa" type="file" accept=".ipa,application/octet-stream">
+   <div id="ipaStatus" class="status">لم يتم اختيار ملف.</div>
+  </div>
+
+  <div class="card">
+   <h3>ملفات الشهادة</h3>
+   <p>استيراد شهادة التوقيع وملف تعريف التوفير من جهازك.</p>
+   <label class="upload" for="cert">استيراد شهادة P12</label>
+   <input id="cert" type="file" accept=".p12,.pfx">
+   <div id="certStatus" class="status">لم يتم اختيار شهادة.</div>
+   <label class="upload" for="profile">استيراد Mobile Provision</label>
+   <input id="profile" type="file" accept=".mobileprovision">
+   <div id="profileStatus" class="status">لم يتم اختيار ملف تعريف.</div>
+  </div>
+
+  <div class="card">
+   <h3>حالة التوقيع</h3>
+   <p>هذه الواجهة لا تنفذ التوقيع بعد. يلزم ربطها بخدمة توقيع حقيقية تتعامل مع Apple Developer وملفات التوفير.</p>
+   <div class="status">● الواجهة جاهزة · خدمة التوقيع غير متصلة</div>
+  </div>
+ </section>
+
+ <section id="apps" hidden>
+  <div class="card">
+   <h3>تطبيقاتي</h3>
+   <div id="appList">لا توجد تطبيقات حتى الآن.</div>
+  </div>
+ </section>
+
+ <section id="about" hidden>
+  <div class="card">
+   <h3>DotSign</h3>
+   <p>إدارة ملفات IPA وشهادات توقيع iOS في واجهة واحدة.</p>
+   <p>الإصدار 1.0.0</p>
+  </div>
+ </section>
+</main>
+
+<footer>DotSign © 2026</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function show(section){
+ ['home','apps','about'].forEach(s=>$(s).hidden=s!==section);
+}
+
+$('ipa').onchange=e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ $('ipaStatus').textContent='تم اختيار: '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)';
+ $('appList').innerHTML='<div class="item">'+f.name+'<br>بانتظار خدمة التوقيع</div>';
+};
+
+$('cert').onchange=e=>{
+ const f=e.target.files[0];
+ if(f)$('certStatus').textContent='تم اختيار: '+f.name;
+};
+
+$('profile').onchange=e=>{
+ const f=e.target.files[0];
+ if(f)$('profileStatus').textContent='تم اختيار: '+f.name;
+};
+</script>
+</body>
+</html>
